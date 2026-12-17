@@ -128,18 +128,14 @@
           box-shadow:0 8px 30px rgba(0,0,0,.25)}
   .cookie a{color:var(--amarillo)}
   .cookie button{background:var(--amarillo);color:var(--azul);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
-  .navlinks{display:flex;gap:16px}
+  .navlinks{display:flex;gap:16px;align-items:center}
   @media (max-width:420px){.navlinks a[href^="#"]{display:none}}
   .meses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media (max-width:640px){.meses{grid-template-columns:1fr 1fr}}
   label.mes{display:block;font-size:14px;color:var(--suave);margin-bottom:3px;text-transform:capitalize}
-  .salto{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;
-         background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px 10px 16px;max-width:700px}
-  .salto span{font-size:15px;color:#fff;font-weight:600}
-  .salto a{background:var(--amarillo);color:var(--azul);font-weight:700;font-size:15px;text-decoration:none;
-           padding:8px 16px;border-radius:9px;white-space:nowrap}
-  .salto a:hover{filter:brightness(.97)}
-  @media (max-width:480px){.salto a{flex:1;text-align:center}}
+  .nav a.cambio{color:var(--amarillo);border:1.5px solid var(--amarillo);border-radius:99px;padding:4px 12px;
+                font-weight:600;font-size:14px;white-space:nowrap}
+  .nav a.cambio:hover{background:var(--amarillo);color:var(--azul)}
 </style>
 </head>
 <body>
@@ -149,7 +145,7 @@
     <nav class="nav">
       <a class="logo" href="/">Calcula<span>EC</span></a>
       <span class="navlinks">
-        <a class="link" href="/">Décimo cuarto</a>
+        <a class="link cambio" href="/">Calcular décimo cuarto →</a>
         <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
       </span>
     </nav>
@@ -157,7 +153,6 @@
       <div class="pill">Pago hasta el 24 de diciembre</div>
       <h1>Calculadora de Décimo Tercer Sueldo Ecuador</h1>
       <p>Descubre en segundos cuánto te toca de décimo tercero (bono navideño), según tu sueldo, tus ingresos extra y los días que trabajaste.</p>
-      <div class="salto"><span>Si desea calcular el décimo cuarto, presione aquí</span><a href="/">Calcular décimo cuarto →</a></div>
     </div>
   </div>
 </header>
