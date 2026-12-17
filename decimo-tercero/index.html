@@ -133,6 +133,13 @@
   .meses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media (max-width:640px){.meses{grid-template-columns:1fr 1fr}}
   label.mes{display:block;font-size:14px;color:var(--suave);margin-bottom:3px;text-transform:capitalize}
+  .salto{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;
+         background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px 10px 16px;max-width:700px}
+  .salto span{font-size:15px;color:#fff;font-weight:600}
+  .salto a{background:var(--amarillo);color:var(--azul);font-weight:700;font-size:15px;text-decoration:none;
+           padding:8px 16px;border-radius:9px;white-space:nowrap}
+  .salto a:hover{filter:brightness(.97)}
+  @media (max-width:480px){.salto a{flex:1;text-align:center}}
 </style>
 </head>
 <body>
@@ -150,6 +157,7 @@
       <div class="pill">Pago hasta el 24 de diciembre</div>
       <h1>Calculadora de Décimo Tercer Sueldo Ecuador</h1>
       <p>Descubre en segundos cuánto te toca de décimo tercero (bono navideño), según tu sueldo, tus ingresos extra y los días que trabajaste.</p>
+      <div class="salto"><span>Si desea calcular el décimo cuarto, presione aquí</span><a href="/">Calcular décimo cuarto →</a></div>
     </div>
   </div>
 </header>
