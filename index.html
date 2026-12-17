@@ -68,6 +68,8 @@
   .logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;letter-spacing:-.3px}
   .logo span{color:var(--amarillo)}
   .nav a.link{color:#cfd9ea;text-decoration:none;font-size:15px}
+  .navlinks{display:flex;gap:16px}
+  @media (max-width:420px){.navlinks a[href^="#"]{display:none}}
   .hero{padding:26px 0 70px}
   .hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px);line-height:1.2;letter-spacing:-.5px}
   .hero p{margin:0;color:#cfd9ea;max-width:620px}
@@ -134,7 +136,10 @@
   <div class="wrap">
     <nav class="nav">
       <a class="logo" href="/">Calcula<span>EC</span></a>
-      <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
+      <span class="navlinks">
+        <a class="link" href="/decimo-tercero/">Décimo tercero</a>
+        <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
+      </span>
     </nav>
     <div class="hero">
       <div class="pill">Actualizado con el SBU 2027: $500</div>
@@ -262,7 +267,7 @@
 
 <footer>
   <p>CalculaEC: herramientas gratuitas para Ecuador. Los resultados son referenciales.</p>
-  <p><a href="privacidad.html">Política de privacidad y cookies</a></p>
+  <p><a href="/decimo-tercero/">Calculadora de décimo tercero</a> · <a href="privacidad.html">Política de privacidad y cookies</a></p>
 </footer>
 
 <div class="cookie hidden" id="cookie">
