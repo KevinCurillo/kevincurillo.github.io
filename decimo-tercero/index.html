@@ -149,6 +149,14 @@
   .nav a.cambio{color:var(--amarillo);border:1.5px solid var(--amarillo);border-radius:99px;padding:4px 12px;
                 font-weight:600;font-size:14px;white-space:nowrap}
   .nav a.cambio:hover{background:var(--amarillo);color:var(--azul)}
+  .mas{background:var(--card);border-radius:16px;padding:18px 24px 22px;margin-top:24px}
+  @media (max-width:640px){.mas{padding:16px 18px 18px}}
+  .mas h2{font-size:20px;margin:0 0 12px;color:var(--azul);letter-spacing:-.3px}
+  .mas .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .mas a{display:block;padding:12px 14px;border:1.5px solid var(--borde);border-radius:12px;text-decoration:none;
+         color:var(--texto);font-weight:700;font-size:15px;line-height:1.35}
+  .mas a small{display:block;color:var(--suave);font-weight:400;font-size:13px;margin-top:2px}
+  .mas a:hover{border-color:var(--azul-2);background:#f8faff}
 </style>
 </head>
 <body>
@@ -251,6 +259,15 @@
   <!-- ANUNCIO 1: debajo de la calculadora, nunca encima ni en medio del formulario. -->
   <div class="ad-slot" id="ad-1"></div>
 
+  <section class="mas" aria-label="Más calculadoras">
+    <h2>Más calculadoras para Ecuador</h2>
+    <div class="lista">
+      <a href="/utilidades/">Utilidades<small>Tu parte del 15%</small></a>
+      <a href="/liquidacion/">Liquidación<small>Renuncia o despido</small></a>
+      <a href="/">Décimo cuarto<small>Bono escolar, Costa y Sierra</small></a>
+    </div>
+  </section>
+
   <article>
     <h2>¿Qué es el décimo tercer sueldo?</h2>
     <p>El décimo tercer sueldo, también llamado <strong>bono navideño</strong>, es una remuneración adicional obligatoria para todas las personas que trabajan bajo relación de dependencia en Ecuador, en el sector público o privado, incluidas las trabajadoras y trabajadores del hogar. Está establecido en el artículo 111 del Código del Trabajo.</p>
@@ -295,7 +312,7 @@
 
 <footer>
   <p>CalculaEC: herramientas gratuitas para Ecuador. Los resultados son referenciales.</p>
-  <p><a href="/">Calculadora de décimo cuarto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
+  <p><a href="/">Décimo cuarto</a> · <a href="/utilidades/">Utilidades</a> · <a href="/liquidacion/">Liquidación</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
 </footer>
 
 <div class="cookie hidden" id="cookie">
