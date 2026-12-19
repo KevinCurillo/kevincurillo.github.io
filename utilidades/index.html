@@ -143,7 +143,7 @@
   .cookie button{background:var(--amarillo);color:var(--azul);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
   .navlinks{display:flex;gap:16px;align-items:center}
   @media (max-width:520px){.navlinks{gap:12px}.nav a.link{font-size:14px}}
-  @media (max-width:420px){.navlinks a[href^="#"]{display:none}}
+  @media (max-width:420px){.navlinks a[href^="#"],.navlinks a[href="/sobre-nosotros/"]{display:none}}
   .meses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media (max-width:640px){.meses{grid-template-columns:1fr 1fr}}
   label.mes{display:block;font-size:14px;color:var(--suave);margin-bottom:3px;text-transform:capitalize}
@@ -165,6 +165,7 @@
       <a class="logo" href="/">Calcula<span>EC</span></a>
       <span class="navlinks">
         <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
+        <a class="link" href="/guias/">Guías</a>
         <a class="link" href="/sobre-nosotros/">Sobre nosotros</a>
         <a class="link" href="/contacto/">Contacto</a>
       </span>
@@ -327,7 +328,7 @@
     <details><summary>¿Cómo sé cuánto ganó mi empresa?</summary>
       <p>Puedes pedirlo a Talento Humano. También puedes buscar a tu empresa en el portal de la Superintendencia de Compañías, donde aparecen sus estados financieros, o revisar el formulario de utilidades que la empresa registra en el Ministerio del Trabajo.</p></details>
     <details><summary>¿Qué pasa si la empresa no me paga las utilidades?</summary>
-      <p>Puedes presentar una denuncia ante el Ministerio del Trabajo. Las empresas que no pagan a tiempo pueden recibir multas de 3 a 20 salarios básicos por cada trabajador afectado.</p></details>
+      <p>Puedes presentar una denuncia ante el Ministerio del Trabajo. Te explicamos los pasos en <a href="/guias/que-hacer-si-no-te-pagan-el-decimo/">cómo reclamar un pago atrasado</a>. Las empresas que no pagan a tiempo pueden recibir multas de 3 a 20 salarios básicos por cada trabajador afectado.</p></details>
     <details><summary>¿Esta calculadora es oficial?</summary>
       <p>No. Es una herramienta referencial e independiente. Si no conoces los totales exactos de la empresa, el resultado es una estimación. Para tu valor exacto, confirma con tu empleador.</p></details>
   </article>
@@ -336,7 +337,7 @@
 <footer>
   <p>CalculaEC: herramientas gratuitas para Ecuador. Los resultados son referenciales.</p>
   <p><a href="/">Décimo cuarto</a> · <a href="/decimo-tercero/">Décimo tercero</a> · <a href="/liquidacion/">Liquidación</a></p>
-  <p><a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
+  <p><a href="/guias/">Guías</a> · <a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
 </footer>
 
 <div class="cookie hidden" id="cookie">
