@@ -92,6 +92,7 @@
   .logo span{color:var(--amarillo)}
   .nav a.link{color:#cfd9ea;text-decoration:none;font-size:15px}
   .navlinks{display:flex;gap:16px;align-items:center}
+  @media (max-width:520px){.navlinks{gap:12px}.nav a.link{font-size:14px}}
   @media (max-width:420px){.navlinks a[href^="#"]{display:none}}
   .hero{padding:26px 0 70px}
   .hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px);line-height:1.2;letter-spacing:-.5px}
@@ -169,6 +170,8 @@
       <a class="logo" href="/">Calcula<span>EC</span></a>
       <span class="navlinks">
         <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
+        <a class="link" href="/sobre-nosotros/">Sobre nosotros</a>
+        <a class="link" href="/contacto/">Contacto</a>
       </span>
     </nav>
     <div class="hero">
@@ -308,7 +311,7 @@
 </footer>
 
 <div class="cookie hidden" id="cookie">
-  <div>Usamos cookies propias y de terceros (como Google) para medir visitas y mostrar anuncios. <a href="privacidad.html">Más información</a>.</div>
+  <div>Usamos cookies propias y de terceros (como Google) para medir visitas y mostrar anuncios. <a href="/privacidad.html">Más información</a>.</div>
   <button type="button" id="cookieOk">Entendido</button>
 </div>
 

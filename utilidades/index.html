@@ -142,6 +142,7 @@
   .cookie a{color:var(--amarillo)}
   .cookie button{background:var(--amarillo);color:var(--azul);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
   .navlinks{display:flex;gap:16px;align-items:center}
+  @media (max-width:520px){.navlinks{gap:12px}.nav a.link{font-size:14px}}
   @media (max-width:420px){.navlinks a[href^="#"]{display:none}}
   .meses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media (max-width:640px){.meses{grid-template-columns:1fr 1fr}}
@@ -164,6 +165,8 @@
       <a class="logo" href="/">Calcula<span>EC</span></a>
       <span class="navlinks">
         <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
+        <a class="link" href="/sobre-nosotros/">Sobre nosotros</a>
+        <a class="link" href="/contacto/">Contacto</a>
       </span>
     </nav>
     <div class="hero">
