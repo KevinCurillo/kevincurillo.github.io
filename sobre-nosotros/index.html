@@ -24,8 +24,13 @@
 <style>
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c2430;background:#f4f6fa;line-height:1.65}
   header{background:#14325c;padding:16px 18px}
-  header a{color:#fff;font-weight:800;font-size:20px;text-decoration:none}
-  header a span{color:#ffcc29}
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px}
+  header a.logo{color:#fff;font-weight:800;font-size:20px;text-decoration:none}
+  header a.logo span{color:#ffcc29}
+  header nav{display:flex;gap:16px;flex-wrap:wrap}
+  header nav a{color:#cfd9ea;text-decoration:none;font-size:15px}
+  header nav a:hover,header nav a[aria-current]{color:#fff;text-decoration:underline}
+  @media (max-width:420px){header nav{gap:12px}header nav a{font-size:14px}}
   main{max-width:760px;margin:24px auto;background:#fff;border-radius:16px;padding:10px 26px 26px}
   h1{color:#14325c;font-size:28px}
   h2{color:#14325c;font-size:20px;margin-top:26px}
@@ -39,7 +44,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3156012071170245" crossorigin="anonymous"></script>
 </head>
 <body>
-<header><a href="/">Calcula<span>EC</span></a></header>
+<header>
+  <a class="logo" href="/">Calcula<span>EC</span></a>
+  <nav aria-label="Menú principal"><a href="/">Calculadoras</a><a href="/guias/">Guías</a><a href="/sobre-nosotros/" aria-current="page">Sobre nosotros</a><a href="/contacto/">Contacto</a></nav>
+</header>
 <main>
   <h1>Sobre nosotros</h1>
   <p>CalculaEC es un sitio gratuito con calculadoras de beneficios laborales de Ecuador. Lo creó Kevin Curillo como un proyecto independiente, con una idea simple: que cualquier trabajador pueda saber en pocos segundos cuánto le corresponde, sin registrarse y sin tener que leer el Código del Trabajo.</p>
@@ -68,7 +76,7 @@
 <footer>
   <p>CalculaEC: herramientas gratuitas para Ecuador. Los resultados son referenciales.</p>
   <p><a href="/">Décimo cuarto</a> · <a href="/decimo-tercero/">Décimo tercero</a> · <a href="/utilidades/">Utilidades</a> · <a href="/liquidacion/">Liquidación</a></p>
-  <p><a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
+  <p><a href="/guias/">Guías</a> · <a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
 </footer>
 </body>
 </html>

@@ -142,7 +142,8 @@
   .cookie a{color:var(--amarillo)}
   .cookie button{background:var(--amarillo);color:var(--azul);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
   .navlinks{display:flex;gap:16px;align-items:center}
-  @media (max-width:420px){.navlinks a[href^="#"]{display:none}}
+  @media (max-width:520px){.navlinks{gap:12px}.nav a.link{font-size:14px}}
+  @media (max-width:420px){.navlinks a[href^="#"],.navlinks a[href="/sobre-nosotros/"]{display:none}}
   .meses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media (max-width:640px){.meses{grid-template-columns:1fr 1fr}}
   label.mes{display:block;font-size:14px;color:var(--suave);margin-bottom:3px;text-transform:capitalize}
@@ -164,6 +165,9 @@
       <a class="logo" href="/">Calcula<span>EC</span></a>
       <span class="navlinks">
         <a class="link" href="#como-se-calcula">¿Cómo se calcula?</a>
+        <a class="link" href="/guias/">Guías</a>
+        <a class="link" href="/sobre-nosotros/">Sobre nosotros</a>
+        <a class="link" href="/contacto/">Contacto</a>
       </span>
     </nav>
     <div class="hero">
@@ -297,7 +301,7 @@
     <details><summary>¿Cuál es la diferencia con el décimo cuarto?</summary>
       <p>El décimo tercero depende de lo que ganas (tus ingresos ÷ 12) y se paga en diciembre. El décimo cuarto es igual para todos (un SBU) y se paga en marzo o agosto según la región. Puedes calcularlo en nuestra <a href="/">calculadora de décimo cuarto</a>.</p></details>
     <details><summary>¿Qué hago si mi empleador no me paga?</summary>
-      <p>Puedes presentar una denuncia ante el Ministerio del Trabajo. Los empleadores que no pagan a tiempo pueden recibir multas.</p></details>
+      <p>Puedes presentar una denuncia ante el Ministerio del Trabajo. Te explicamos cómo en <a href="/guias/que-hacer-si-no-te-pagan-el-decimo/">qué hacer si no te pagan el décimo</a>. Los empleadores que no pagan a tiempo pueden recibir multas.</p></details>
     <details><summary>¿Esta calculadora es oficial?</summary>
       <p>No. Es una herramienta referencial e independiente. Para casos especiales, confirma con tu empleador o con la calculadora del Ministerio del Trabajo.</p></details>
   </article>
@@ -306,7 +310,7 @@
 <footer>
   <p>CalculaEC: herramientas gratuitas para Ecuador. Los resultados son referenciales.</p>
   <p><a href="/">Décimo cuarto</a> · <a href="/utilidades/">Utilidades</a> · <a href="/liquidacion/">Liquidación</a></p>
-  <p><a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
+  <p><a href="/guias/">Guías</a> · <a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
 </footer>
 
 <div class="cookie hidden" id="cookie">
