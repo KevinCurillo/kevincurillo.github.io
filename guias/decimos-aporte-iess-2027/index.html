@@ -34,7 +34,7 @@
  "description": "La Asamblea aprobó cobrar el IESS sobre el décimo tercero y el décimo cuarto desde 2027. Qué falta para que rija, cuánto te descontarían y desde qué pago.",
  "inLanguage": "es-EC",
  "datePublished": "2026-12-24",
- "dateModified": "2026-12-24",
+ "dateModified": "2026-12-30",
  "author": {
   "@type": "Person",
   "name": "Kevin Curillo",
@@ -114,6 +114,11 @@
   footer{color:var(--suave);font-size:14px;text-align:center;padding:10px 18px 40px}
   footer a{color:var(--suave)}
   @media (max-width:600px){main{margin:12px;padding:6px 18px 20px}th,td{padding:8px}}
+  @media (max-width:600px){.val{display:none}}
+  .calc{display:grid;gap:4px;margin:14px 0}
+  .calc label{font-weight:600;font-size:15px;margin-top:8px}
+  .calc input,.calc select{width:100%;padding:12px;font:inherit;font-size:16px;border:1.5px solid var(--borde);border-radius:10px;background:#fff;color:var(--texto)}
+  .calc input:focus,.calc select:focus{outline:none;border-color:var(--azul-2);box-shadow:0 0 0 3px rgba(31,79,143,.15)}
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3156012071170245" crossorigin="anonymous"></script>
@@ -126,19 +131,19 @@
 <main>
   <p class="migas"><a href="/">Inicio</a> › <a href="/guias/">Guías</a> › ¿Los décimos pagarán IESS en 2027? Cuánto te descontarían</p>
   <h1>¿Los décimos pagarán IESS en 2027? Cuánto te descontarían</h1>
-  <p class="meta">Por <a href="/sobre-nosotros/">Kevin Curillo</a> · Publicado el 24 de diciembre de 2026</p>
+  <p class="meta">Por <a href="/sobre-nosotros/">Kevin Curillo</a> · Publicado el 24 de diciembre de 2026 · Actualizado el 30 de diciembre de 2026</p>
   <div class="resumen">
     <p><strong>En resumen:</strong> es probable, pero todavía no es definitivo. La Asamblea aprobó el 23 de diciembre de 2026 una ley que cobra el aporte al IESS sobre el décimo tercero y el décimo cuarto desde el 1 de enero de 2027. Si entra en vigencia, a un trabajador del sector privado le descontarían el 9,45 % de cada décimo: USD 47,25 de un décimo de USD 500.</p>
   </div>
 
-  <h2 id="estado">Estado de la ley al 24 de diciembre de 2026</h2>
+  <h2 id="estado">Estado de la ley al 30 de diciembre de 2026</h2>
   <div class="tabla"><table>
     <tr><th>Paso</th><th>Situación</th></tr>
     <tr><td>Aprobación en la Asamblea</td><td>Hecho el 23 de diciembre, con 78 votos</td></tr>
     <tr><td>Decisión del presidente</td><td>Pendiente. Tiene 30 días desde que recibe la ley para aprobarla u objetarla</td></tr>
     <tr><td>Publicación en el Registro Oficial</td><td>Pendiente. Sin este paso, la ley no rige</td></tr>
   </table></div>
-  <p>El presidente puede objetar toda la ley o una parte, así que el texto aún podría cambiar. El propio Gobierno envió el proyecto, y el cobro empezaría en enero, por lo que la publicación podría llegar pronto. Actualizaremos esta página cuando haya una decisión.</p>
+  <p>El presidente puede objetar toda la ley o una parte, así que el texto aún podría cambiar. El propio Gobierno envió el proyecto, y la prensa espera que se publique antes de fin de año para que el cobro empiece en enero. Al 30 de diciembre no encontramos esa publicación. Actualizaremos esta página cuando haya una decisión.</p>
   <p>Mientras tanto, sigue la regla de siempre: los décimos se pagan completos, sin descuento del IESS.</p>
 
   <h2>Qué cambiaría</h2>
@@ -170,6 +175,26 @@
   </ol>
   <p>Si María recibe los décimos cada mes, el descuento se reparte. Le pagan USD 66,67 de décimo tercero y USD 41,67 de décimo cuarto, y le descontarían unos USD 10,24 al mes por los dos.</p>
   <a class="cta" href="/sueldo-liquido/">Calcula tu sueldo líquido con décimos mensualizados</a>
+
+  <h2 id="calculadora">Calcula tu descuento en 2027</h2>
+  <p>Escribe tu sueldo para ver cuánto te quitarían en cada décimo de 2027. Como todavía no está claro si el IESS cobrará sobre el pago completo o solo sobre lo ganado desde enero, ves los dos resultados.</p>
+  <form class="calc" id="calc">
+    <label for="cSueldo">Sueldo mensual en 2027 (USD)</label>
+    <input id="cSueldo" type="number" inputmode="decimal" min="0" step="0.01" value="500">
+    <label for="cSector">Sector</label>
+    <select id="cSector"><option value="0.0945">Privado (9,45 %)</option><option value="0.1145">Público (11,45 %)</option></select>
+    <label for="cRegion">Región</label>
+    <select id="cRegion"><option value="costa">Costa y Galápagos</option><option value="sierra">Sierra y Amazonía</option></select>
+  </form>
+  <div aria-live="polite">
+  <div class="tabla"><table>
+    <tr><th>Pago</th><th class="val">Valor</th><th>Descuento sobre todo</th><th>Descuento solo desde enero</th></tr>
+    <tr><td id="c14n">Décimo cuarto, 15 de marzo</td><td class="val" id="c14v">USD&nbsp;500,00</td><td id="c14t">USD&nbsp;47,25</td><td id="c14p">USD&nbsp;7,88</td></tr>
+    <tr><td>Décimo tercero, 24 de diciembre</td><td class="val" id="c13v">USD&nbsp;500,00</td><td id="c13t">USD&nbsp;47,25</td><td id="c13p">USD&nbsp;43,31</td></tr>
+  </table></div>
+  <p id="cMes">Si cobras los dos décimos cada mes, te descontarían unos USD&nbsp;7,88 al mes desde enero.</p>
+  </div>
+  <p>El cálculo supone jornada completa, el mismo sueldo desde diciembre de 2026 y que trabajaste todo el período de cada décimo.</p>
 
   <h2>Desde qué pago se notaría</h2>
   <p>La ley dice que el aporte se calcula sobre los valores <strong>devengados desde el 1 de enero de 2027</strong>. Devengado significa ganado con tu trabajo, aunque te lo paguen después. El primer descuento dependería de cómo cobras tus décimos y de tu región.</p>
@@ -245,7 +270,7 @@
 
   <a class="cta" href="/">Calcula tu décimo cuarto</a>
 
-<p class="aviso">Esta guía es informativa y se basa en lo publicado hasta el 24 de diciembre de 2026 por <a href="https://www.primicias.ec/economia/aportes-iess-decimos-reforma-ley-alivio-financiero-trabajadores-140139/" rel="noopener">Primicias</a>, <a href="https://elmercurio.com.ec/nacional/2026/12/23/asamblea-aprueba-ley-que-impone-aportes-de-los-decimos-al-iess/" rel="noopener">El Mercurio</a>, <a href="https://www.elcomercio.com/actualidad/negocios/ley-de-alivio-financiero-con-descuentos-a-decimos-cuando-entra-en-vigor/" rel="noopener">El Comercio</a>, <a href="https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html" rel="noopener">Extra</a> y <a href="https://www.larepublica.ec/blog/2026/12/24/sindicatos-alistan-demandas-contra-el-descuento-a-los-decimos/" rel="noopener">La República</a>. El texto oficial será el que publique el Registro Oficial. No reemplaza la asesoría de un abogado laboral. Si encuentras un dato desactualizado, <a href="/contacto/">avísanos</a>.</p>
+<p class="aviso">Esta guía es informativa y se basa en lo publicado hasta el 30 de diciembre de 2026 por <a href="https://eluniverso.com/economia/finanzas-personales/aportes-al-iess-sobre-decimos-asi-se-aplicaran-para-los-trabajadores-que-mensualizan-o-acumulan-nota" rel="noopener">El Universo</a>, <a href="https://www.primicias.ec/economia/aportes-iess-decimos-reforma-ley-alivio-financiero-trabajadores-140139/" rel="noopener">Primicias</a>, <a href="https://elmercurio.com.ec/nacional/2026/12/23/asamblea-aprueba-ley-que-impone-aportes-de-los-decimos-al-iess/" rel="noopener">El Mercurio</a>, <a href="https://www.elcomercio.com/actualidad/negocios/ley-de-alivio-financiero-con-descuentos-a-decimos-cuando-entra-en-vigor/" rel="noopener">El Comercio</a>, <a href="https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html" rel="noopener">Extra</a> y <a href="https://www.larepublica.ec/blog/2026/12/24/sindicatos-alistan-demandas-contra-el-descuento-a-los-decimos/" rel="noopener">La República</a>. El texto oficial será el que publique el Registro Oficial. No reemplaza la asesoría de un abogado laboral. Si encuentras un dato desactualizado, <a href="/contacto/">avísanos</a>.</p>
   <div class="relacionadas">
   <h2>Otras guías</h2>
   <ul><li><a href="/guias/aporte-iess-ecuador/">Aporte al IESS en Ecuador: cuánto te descuentan y qué cubre</a></li><li><a href="/guias/horas-extra-ecuador/">Horas extra en Ecuador: cuánto te deben pagar y cómo calcularlas</a></li><li><a href="/guias/calendario-pagos-laborales-2027/">Calendario de pagos laborales 2027 en Ecuador</a></li><li><a href="/guias/fondos-de-reserva/">Fondos de reserva en Ecuador: qué son, cuánto te toca y cómo cobrarlos</a></li><li><a href="/guias/vacaciones-en-ecuador/">Vacaciones en Ecuador: cuántos días te tocan y cómo se calculan</a></li></ul>
@@ -256,5 +281,27 @@
   <p><a href="/">Décimo cuarto</a> · <a href="/decimo-tercero/">Décimo tercero</a> · <a href="/utilidades/">Utilidades</a> · <a href="/liquidacion/">Liquidación</a> · <a href="/sueldo-liquido/">Sueldo líquido</a></p>
   <p><a href="/guias/">Guías</a> · <a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a> · <a href="/privacidad.html">Política de privacidad y cookies</a></p>
 </footer>
+<script>
+// Descuento del IESS sobre los décimos de 2027. Meses de cada período que caen en 2027: Costa 2, Sierra 7, décimo tercero 11.
+(function(){
+  const $ = id => document.getElementById(id), SBU = 500;
+  const r2 = n => Math.round((n + 1e-9) * 100) / 100;
+  const fmt = n => { const [e, d] = r2(n).toFixed(2).split('.'); return 'USD\u00a0' + e.replace(/\B(?=(\d{3})+$)/g, '.') + ',' + d; };
+  function pintar(){
+    const sueldo = Math.max(0, parseFloat($('cSueldo').value) || 0), tasa = +$('cSector').value, costa = $('cRegion').value === 'costa';
+    $('c14n').textContent = costa ? 'Décimo cuarto, 15 de marzo' : 'Décimo cuarto, 15 de agosto';
+    $('c14v').textContent = fmt(SBU);
+    $('c14t').textContent = fmt(SBU * tasa);
+    $('c14p').textContent = fmt(SBU * (costa ? 2 : 7) / 12 * tasa);
+    $('c13v').textContent = fmt(sueldo);
+    $('c13t').textContent = fmt(sueldo * tasa);
+    $('c13p').textContent = fmt(sueldo * 11 / 12 * tasa);
+    $('cMes').textContent = 'Si cobras los dos décimos cada mes, te descontarían unos ' + fmt((r2(sueldo / 12) + r2(SBU / 12)) * tasa) + ' al mes desde enero.';
+  }
+  $('calc').addEventListener('input', pintar);
+  $('calc').addEventListener('submit', e => e.preventDefault());
+  pintar();
+})();
+</script>
 </body>
 </html>
