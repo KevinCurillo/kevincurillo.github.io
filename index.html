@@ -70,7 +70,7 @@
     {"@type": "Question", "name": "¿Cómo se calcula el décimo cuarto proporcional?",
      "acceptedAnswer": {"@type": "Answer", "text": "Se divide el SBU para 360 y se multiplica por los días trabajados en el período. Si trabajas medio tiempo, el valor se reduce en la misma proporción de tus horas."}},
     {"@type": "Question", "name": "¿El décimo cuarto paga aporte al IESS?",
-     "acceptedAnswer": {"@type": "Answer", "text": "No. El décimo cuarto no forma parte de la base de aportes al IESS ni del impuesto a la renta, y se recibe completo. Esto puede cambiar en 2027: la Asamblea aprobó una ley para cobrar ese aporte, y al 24 de diciembre de 2026 todavía no está vigente."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Desde el 1 de enero de 2027, el décimo cuarto sí paga aporte al IESS: 9,45% en la empresa privada y 11,45% en el sector público. De un décimo de USD 500, en la empresa privada son USD 47,25. Si el pago incluye meses de 2026, el IESS todavía debe aclarar si cobra sobre todo o solo sobre lo ganado desde enero. No paga impuesto a la renta."}}
   ]
 }
 </script>
@@ -287,7 +287,7 @@
     <h3>Ejemplo</h3>
     <p>Ana trabaja en Guayaquil y entró a su empleo el 1 de septiembre de 2026. Para el pago de marzo de 2027 trabajó 6 meses (180 días comerciales): (500 ÷ 360) × 180 = <strong>USD 250</strong>.</p>
     <h3 id="tabla-2027">Cuánto te toca en 2027 según el mes en que entraste</h3>
-    <p>Busca tu mes de ingreso en la columna de tu región. La tabla supone que entraste el día 1, que trabajas a jornada completa, que sigues en la empresa al final del período y que recibes el décimo cuarto acumulado.</p>
+    <p>Busca tu mes de ingreso en la columna de tu región. La tabla supone que entraste el día 1, que trabajas a jornada completa, que sigues en la empresa al final del período y que recibes el décimo cuarto acumulado. Son valores antes del <a href="/guias/decimos-aporte-iess-2027/">descuento del IESS</a>, que se aplica desde enero de 2027.</p>
     <table class="fechas">
       <thead><tr><th>Costa y Galápagos (se paga en marzo)</th><th>Sierra y Amazonía (se paga en agosto)</th><th>Te toca (USD)</th></tr></thead>
       <tbody>
@@ -308,14 +308,14 @@
     <h3>Jornada parcial</h3>
     <p>Si trabajas menos de 40 horas semanales, el valor se reduce en la misma proporción. Por ejemplo, con 20 horas semanales todo el período: 500 × (20 ÷ 40) = <strong>USD 250</strong>.</p>
     <h3>Décimo cuarto mensualizado</h3>
-    <p>La regla general es que tu empleador te pague el décimo cuarto cada mes, en partes iguales (SBU ÷ 12). En 2027 son unos USD 41,67 al mes a jornada completa. Si lo recibes así, no te toca un pago acumulado en marzo o agosto. Para recibirlo de una sola vez tienes que pedirlo por escrito, hasta el 15 de enero. Aquí tienes <a href="/guias/acumular-o-mensualizar-decimos/">los casos y una carta modelo</a>.</p>
+    <p>La regla general es que tu empleador te pague el décimo cuarto cada mes, en partes iguales (SBU ÷ 12). En 2027 son unos USD 41,67 al mes a jornada completa, menos USD 3,94 de aporte al IESS en la empresa privada. Si lo recibes así, no te toca un pago acumulado en marzo o agosto. Para recibirlo de una sola vez tienes que pedirlo por escrito, hasta el 15 de enero. Aquí tienes <a href="/guias/acumular-o-mensualizar-decimos/">los casos y una carta modelo</a>.</p>
 
     <!-- ANUNCIO 2: a mitad del contenido, lejos de la calculadora. -->
     <div class="ad-slot" id="ad-2"></div>
 
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿El décimo cuarto paga aporte al IESS o impuesto a la renta?</summary>
-      <p>No. No forma parte de la base de aportes al IESS ni se considera para el impuesto a la renta, así que lo recibes completo. Esto puede cambiar en 2027: la Asamblea aprobó una ley para cobrar ese aporte, y al 24 de diciembre de 2026 todavía no está vigente. Mira <a href="/guias/decimos-aporte-iess-2027/">cuánto te descontarían</a>.</p></details>
+      <p>Desde el 1 de enero de 2027, el décimo cuarto sí paga aporte al IESS: 9,45% en la empresa privada y 11,45% en el sector público. De un décimo de USD 500, en la empresa privada son USD 47,25. Si el pago incluye meses de 2026, el IESS todavía debe aclarar si cobra sobre todo o solo sobre lo ganado desde enero. No paga impuesto a la renta. Mira <a href="/guias/decimos-aporte-iess-2027/">cuánto te descuentan y desde qué pago</a>.</p></details>
     <details><summary>¿Qué valor de SBU se usa: el del año pasado o el nuevo?</summary>
       <p>Se usa el SBU vigente en la fecha de pago. Por eso, los pagos de marzo y agosto de 2027 se calculan con USD 500.</p></details>
     <details><summary>Si renuncio o me despiden, ¿pierdo el décimo cuarto?</summary>
@@ -394,6 +394,18 @@ $('btnJParcial').onclick = () => { jornadaCompleta = false; toggle($('btnJParcia
 $('region').onchange = actualizarPeriodo;
 $('anio').onchange = actualizarPeriodo;
 
+// Ley de Alivio Financiero (Registro Oficial 439, 30 de diciembre de 2026): los décimos pagan aporte personal al IESS
+// sobre lo devengado desde el 1 de enero de 2027. Falta que el IESS aclare los pagos que incluyen meses de 2026,
+// por eso se muestra un rango. Se usa la tasa de la empresa privada.
+const IESS_PERSONAL = 0.0945, INICIO_IESS_DECIMOS = new Date(2027, 0, 1);
+function notaIess(total, desde2027){
+  const r = n => Math.round((n + 1e-9) * 100) / 100;
+  const min = r(desde2027 * IESS_PERSONAL), max = r(total * IESS_PERSONAL);
+  if (min <= 0) return '';
+  if (min >= max) return 'De ese valor te descuentan ' + fmt(max) + ' de aporte al IESS (9,45% en la empresa privada) y recibes ' + fmt(r(total - max)) + '. ';
+  return 'De ese valor te descuentan el aporte al IESS (9,45% en la empresa privada): ' + fmt(min) + ' si se cobra solo sobre lo ganado desde enero de 2027, o ' + fmt(max) + ' si se cobra sobre todo el pago. El IESS todavía debe aclararlo. ';
+}
+
 let textoCompartir = '';
 
 $('calcular').onclick = () => {
@@ -449,7 +461,11 @@ $('calcular').onclick = () => {
     tr.append(t1, t2); $('rTabla').appendChild(tr);
   });
 
-  $('rAviso').textContent = error || 'Resultado referencial. Si tus horas cambiaron de un mes a otro, el valor real puede variar un poco.';
+  // Parte del pago que se ganó desde que los décimos aportan al IESS.
+  const desdeIess = desde > INICIO_IESS_DECIMOS ? desde : INICIO_IESS_DECIMOS;
+  const parte2027 = !error && hasta >= desdeIess ? Math.min(total, (sbu / 360) * dias360(desdeIess, hasta) * prop) : 0;
+  const iess = !parte2027 ? '' : esMensual ? 'Desde enero de 2027, ' + notaIess(mensual, mensual).replace('De ese valor', 'de ese valor') : notaIess(total, parte2027);
+  $('rAviso').textContent = error || iess + 'Resultado referencial. Si tus horas cambiaron de un mes a otro, el valor real puede variar un poco.';
 
   textoCompartir = 'Me toca ' + $('rMonto').textContent + ' de décimo cuarto ' + anio + ' (' + regionTxt + '). Calcula el tuyo aquí: ' + location.href.split('#')[0];
   $('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartir);

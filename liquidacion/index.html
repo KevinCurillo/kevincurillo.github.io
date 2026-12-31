@@ -331,9 +331,11 @@
         <tr><td>Vacaciones (15 días)</td><td>400,00</td><td>400,00</td></tr>
         <tr><td>Desahucio (25% × 800 × 3)</td><td>600,00</td><td>600,00</td></tr>
         <tr><td>Indemnización (3 meses)</td><td>0,00</td><td>2.400,00</td></tr>
-        <tr><td><strong>Total</strong></td><td><strong>1.383,33</strong></td><td><strong>3.783,33</strong></td></tr>
+        <tr><td>Aporte al IESS de los décimos</td><td>−10,24</td><td>−10,24</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>1.373,09</strong></td><td><strong>3.773,09</strong></td></tr>
       </tbody>
     </table></div>
+    <p>El descuento es el 9,45% de lo que ganó en décimos durante enero. Desde 2027, <a href="/guias/decimos-aporte-iess-2027/">los décimos pagan aporte al IESS</a>, y falta que el IESS aclare si también cobra sobre los meses de 2026.</p>
     <p>Si Luis trabajara en Guayaquil, su décimo cuarto sería mayor (USD 458,33), porque en la Costa el período empieza en marzo. Si cobra los décimos <a href="/guias/acumular-o-mensualizar-decimos/">cada mes</a>, esos dos valores ya le llegaron en su rol y no se suman aquí.</p>
 
     <!-- ANUNCIO 2: a mitad del contenido, lejos de la calculadora. -->
@@ -347,7 +349,7 @@
     <details><summary>¿Me pagan liquidación si trabajé menos de un año?</summary>
       <p>Sí. Te tocan el sueldo pendiente, los décimos y las vacaciones en proporción al tiempo que trabajaste. La bonificación por desahucio se cuenta por años de servicio, así que lo habitual es que no la recibas si no cumpliste el primero.</p></details>
     <details><summary>¿La liquidación paga impuestos?</summary>
-      <p>La indemnización por despido y la bonificación por desahucio están exentas del impuesto a la renta. Del sueldo pendiente se descuenta el aporte personal al IESS (9,45%).</p></details>
+      <p>La indemnización por despido y la bonificación por desahucio están exentas del impuesto a la renta. Del sueldo pendiente se descuenta el aporte personal al IESS (9,45%). Desde enero de 2027 también se descuenta de <a href="/guias/decimos-aporte-iess-2027/">los décimos</a>.</p></details>
     <details><summary>¿Y los fondos de reserva?</summary>
       <p>Después del primer año de trabajo te corresponde el 8,33% de tu sueldo como fondo de reserva. Normalmente se paga cada mes en tu rol o se deposita en el IESS. Si tu empleador no lo hizo, debe incluirlo en tu liquidación.</p></details>
     <details><summary>¿Qué pasa si me despiden estando embarazada o con discapacidad?</summary>
@@ -375,6 +377,8 @@
 /* ====== CONFIGURACIÓN: añade aquí el SBU de cada año nuevo ====== */
 const SBU = { 2024: 460, 2025: 470, 2026: 482, 2027: 500 };
 const IESS_PERSONAL = 0.0945;
+// Los décimos aportan al IESS sobre lo devengado desde esta fecha (Ley de Alivio Financiero, Registro Oficial 439).
+const INICIO_IESS_DECIMOS = new Date(2027, 0, 1);
 
 const $ = id => document.getElementById(id);
 
@@ -446,12 +450,13 @@ $('calcular').onclick = () => {
   if (vSueldo > 0) filas.push(['Sueldo pendiente (' + diasPend + ' días)', fmt(vSueldo)]);
 
   // Décimo tercero proporcional (desde el 1 de diciembre)
-  let v13 = 0;
+  let v13 = 0, decimos2027 = 0;
   if ($('m13').checked) notas.push('No sumamos el décimo tercero porque lo recibes mensualizado.');
   else {
     const ini13 = max(sal.getMonth() === 11 ? new Date(y, 11, 1) : new Date(y - 1, 11, 1), ing);
     const d13 = Math.min(360, dias360(ini13, sal));
     v13 = r2(base / 360 * d13);
+    if (sal >= INICIO_IESS_DECIMOS) decimos2027 += Math.min(v13, base / 360 * dias360(max(ini13, INICIO_IESS_DECIMOS), sal));
     filas.push(['Décimo tercero proporcional (' + d13 + ' días)', fmt(v13)]);
   }
 
@@ -463,6 +468,7 @@ $('calcular').onclick = () => {
     const ini14 = max(sal.getMonth() >= mesIni ? new Date(y, mesIni, 1) : new Date(y - 1, mesIni, 1), ing);
     const d14 = Math.min(360, dias360(ini14, sal));
     v14 = r2(sbuDe(y) / 360 * d14);
+    if (sal >= INICIO_IESS_DECIMOS) decimos2027 += Math.min(v14, sbuDe(y) / 360 * dias360(max(ini14, INICIO_IESS_DECIMOS), sal));
     filas.push(['Décimo cuarto proporcional (' + d14 + ' días, SBU ' + fmt(sbuDe(y)) + ')', fmt(v14)]);
   }
 
@@ -499,7 +505,13 @@ $('calcular').onclick = () => {
   const bruto = r2(vSueldo + v13 + v14 + vVac + vDesahucio + vIndem);
   const iess = r2(vSueldo * IESS_PERSONAL);
   if (iess > 0) filas.push(['Descuento aporte IESS (9,45% del sueldo pendiente)', '−' + fmt(iess)]);
-  const neto = r2(bruto - iess);
+  const iessDecimos = r2(decimos2027 * IESS_PERSONAL);
+  if (iessDecimos > 0) {
+    filas.push(['Descuento aporte IESS (9,45% de los décimos ganados desde 2027)', '−' + fmt(iessDecimos)]);
+    const extra = r2((v13 + v14 - decimos2027) * IESS_PERSONAL);
+    if (extra > 0) notas.push('Tus décimos incluyen meses de 2026. Si el IESS cobra también sobre esa parte, te descontarían ' + fmt(extra) + ' más.');
+  }
+  const neto = r2(bruto - iess - iessDecimos);
 
   $('rMonto').textContent = fmt(neto);
   const limite = new Date(sal.getFullYear(), sal.getMonth(), sal.getDate() + 15);
