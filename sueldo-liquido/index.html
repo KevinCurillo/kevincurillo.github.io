@@ -329,11 +329,11 @@
     <h3>3. Pagos que se suman</h3>
     <p>Si los recibes cada mes, a tu sueldo se suman el <a href="/decimo-tercero/">décimo tercero</a> (lo que ganas ÷ 12), el <a href="/">décimo cuarto</a> (SBU ÷ 12, unos USD 41,67 en 2027) y los <a href="/guias/fondos-de-reserva/">fondos de reserva</a> (8,33% de lo que ganas, desde que cumples un año con el mismo empleador). Ninguno de los tres paga impuesto a la renta.</p>
     <h3>Ejemplo</h3>
-    <p>Andrés gana USD 800 en una empresa privada en 2027, lleva dos años ahí y recibe todo mensualizado. Le descuentan USD 75,60 del IESS y le suman USD 66,67 de décimo tercero, USD 41,67 de décimo cuarto y USD 66,64 de fondos de reserva. Con las reglas vigentes al 24 de diciembre de 2026 recibe <strong>USD 899,38</strong> al mes.</p>
+    <p>Andrés gana USD 800 en una empresa privada en 2027, lleva dos años ahí y recibe todo mensualizado. Le descuentan USD 75,60 del IESS y le suman USD 66,67 de décimo tercero, USD 41,67 de décimo cuarto y USD 66,64 de fondos de reserva. También le descuentan USD 10,24 del IESS por los décimos. Recibe <strong>USD 889,14</strong> al mes.</p>
 
-    <h2 id="iess-decimos">¿Van a descontar el IESS de los décimos en 2027?</h2>
-    <p>Es muy posible. El 23 de diciembre de 2026 la Asamblea aprobó la Ley de Alivio Financiero, que cobra el aporte al IESS también sobre el décimo tercero y el décimo cuarto, tanto mensualizados como acumulados. Se aplicaría desde el 1 de enero de 2027. Al 24 de diciembre todavía faltaban la decisión del presidente y la publicación en el Registro Oficial.</p>
-    <p>Por eso la calculadora usa la regla actual y, si marcas un décimo mensualizado en 2027, te muestra también cuánto recibirías con la nueva ley. Por ejemplo, de un décimo cuarto de USD 500 se descontarían USD 47,25 en la empresa privada. Tienes más ejemplos y fechas en <a href="/guias/decimos-aporte-iess-2027/">nuestra guía sobre los décimos y el IESS</a>.</p>
+    <h2 id="iess-decimos">¿Descuentan el IESS de los décimos en 2027?</h2>
+    <p>Sí. Desde el 1 de enero de 2027, el décimo tercero y el décimo cuarto pagan aporte al IESS con el mismo porcentaje que tu sueldo, tanto mensualizados como acumulados. Lo ordena la Ley de Alivio Financiero, publicada en el Registro Oficial el 30 de diciembre de 2026.</p>
+    <p>Si marcas un décimo mensualizado en 2027, la calculadora ya resta ese aporte. Por ejemplo, los USD 41,67 mensuales del décimo cuarto quedan en USD 37,73 en la empresa privada. Tienes más ejemplos y fechas en <a href="/guias/decimos-aporte-iess-2027/">nuestra guía sobre los décimos y el IESS</a>.</p>
 
     <!-- ANUNCIO 2: a mitad del contenido, lejos de la calculadora. -->
     <div class="ad-slot" id="ad-2"></div>
@@ -351,7 +351,7 @@
       <p>Puede tener descuentos que no pusiste aquí, como préstamos o anticipos. El impuesto a la renta también cambia si tus ingresos varían durante el año, si entraste a mitad de año o si actualizaste tus gastos personales.</p></details>
     <details><summary>¿Esta calculadora es oficial?</summary>
       <p>No. Es una herramienta referencial e independiente. Para tu valor exacto, revisa tu rol de pagos o consulta con tu empleador.</p></details>
-    <p class="hint">Fuentes: tablas del impuesto a la renta del SRI para 2026 (resolución NAC-DGERCGC25-00000043) y 2027 (NAC-DGERCGC26-00000045), y Decreto 538 sobre el salario básico de 2027. Actualizado el 24 de diciembre de 2026.</p>
+    <p class="hint">Fuentes: tablas del impuesto a la renta del SRI para 2026 (resolución NAC-DGERCGC25-00000043) y 2027 (NAC-DGERCGC26-00000045), Acuerdo Ministerial MTDH-2026-0056 sobre el salario básico de 2027 y Ley de Alivio Financiero (Séptimo Suplemento del Registro Oficial N.º 439, del 30 de diciembre de 2026). Actualizado el 31 de diciembre de 2026.</p>
   </article>
 </main>
 
@@ -381,8 +381,8 @@ const TABLA_IR = {
 const CANASTA = { 2026: 821.80, 2027: 821.80 };
 const CANASTAS = [7, 9, 11, 14, 17, 20];
 // Ley de Alivio Financiero: aporte al IESS sobre los décimos desde 2027.
-// Cambiar a true cuando la ley se publique en el Registro Oficial (y actualizar los textos de la página).
-const LEY_DECIMOS_VIGENTE = false;
+// Publicada en el Registro Oficial 439 (30 de diciembre de 2026). Pasar a false si la Corte Constitucional suspende el cobro.
+const LEY_DECIMOS_VIGENTE = true;
 
 const $ = id => document.getElementById(id);
 let sector = 'privado';

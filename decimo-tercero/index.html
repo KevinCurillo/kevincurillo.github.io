@@ -62,7 +62,7 @@
     {"@type": "Question", "name": "¿Qué pasa si recibo el décimo tercero mensualizado?",
      "acceptedAnswer": {"@type": "Answer", "text": "Si lo recibes cada mes, tu empleador te paga la doceava parte de tus ingresos en cada rol de pagos y no te corresponde un pago acumulado en diciembre."}},
     {"@type": "Question", "name": "¿El décimo tercero paga aporte al IESS o impuesto a la renta?",
-     "acceptedAnswer": {"@type": "Answer", "text": "No. El décimo tercer sueldo no forma parte de la base de aportes al IESS y está exento del impuesto a la renta, así que se recibe completo. Esto puede cambiar en 2027: la Asamblea aprobó una ley para cobrar ese aporte, y al 24 de diciembre de 2026 todavía no está vigente."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Desde el 1 de enero de 2027, el décimo tercero sí paga aporte al IESS: 9,45% en la empresa privada y 11,45% en el sector público. De un décimo de USD 500, en la empresa privada son USD 47,25. El que se pagó en diciembre de 2026 no tiene descuento. No paga impuesto a la renta."}}
   ]
 }
 </script>
@@ -289,7 +289,7 @@
     <h3>¿Qué ingresos se suman?</h3>
     <p>Se incluyen el sueldo o salario, las horas extra, las comisiones y otros pagos que recibes de forma habitual por tu trabajo. <strong>No</strong> se incluyen el décimo cuarto, los fondos de reserva, las utilidades, los viáticos ni los reembolsos de gastos.</p>
     <h3>Ejemplo</h3>
-    <p>Carlos trabaja en Quito con un sueldo de USD 700 y entró a su empleo el 1 de junio de 2027. Hasta el 30 de noviembre trabajó 6 meses (180 días comerciales): (700 ÷ 360) × 180 = <strong>USD 350</strong>, que debe recibir hasta el 24 de diciembre.</p>
+    <p>Carlos trabaja en Quito con un sueldo de USD 700 y entró a su empleo el 1 de junio de 2027. Hasta el 30 de noviembre trabajó 6 meses (180 días comerciales): (700 ÷ 360) × 180 = <strong>USD 350</strong>, que debe recibir hasta el 24 de diciembre. De ahí le descuentan el 9,45% del <a href="/guias/decimos-aporte-iess-2027/">aporte al IESS</a>, USD 33,08, y recibe USD 316,92.</p>
     <h3>Décimo tercero mensualizado</h3>
     <p>La regla general es que recibas el décimo tercero cada mes, junto con tu sueldo. Es la doceava parte de tus ingresos (por ejemplo, USD 58,33 si ganas USD 700), y en ese caso no te corresponde un pago en diciembre. Para recibirlo acumulado tienes que pedirlo por escrito a tu empleador, hasta el 15 de enero. Aquí tienes <a href="/guias/acumular-o-mensualizar-decimos/">los casos y una carta modelo</a>.</p>
 
@@ -298,7 +298,7 @@
 
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿El décimo tercero paga aporte al IESS o impuesto a la renta?</summary>
-      <p>No. No forma parte de la base de aportes al IESS y está exento del impuesto a la renta, así que lo recibes completo. Esto puede cambiar en 2027: la Asamblea aprobó una ley para cobrar ese aporte, y al 24 de diciembre de 2026 todavía no está vigente. Mira <a href="/guias/decimos-aporte-iess-2027/">cuánto te descontarían</a>.</p></details>
+      <p>Desde el 1 de enero de 2027, el décimo tercero sí paga aporte al IESS: 9,45% en la empresa privada y 11,45% en el sector público. De un décimo de USD 500, en la empresa privada son USD 47,25. El que se pagó en diciembre de 2026 no tiene descuento. No paga impuesto a la renta. Mira <a href="/guias/decimos-aporte-iess-2027/">cuánto te descuentan y desde qué pago</a>.</p></details>
     <details><summary>Si renuncio o me despiden, ¿pierdo el décimo tercero?</summary>
       <p>No. Te corresponde la parte proporcional por el tiempo trabajado en el período, y debe incluirse en tu liquidación.</p></details>
     <details><summary>¿Cuál es la diferencia con el décimo cuarto?</summary>
@@ -385,6 +385,18 @@ $('btnFijo').onclick = () => { ingresoFijo = true; toggle($('btnFijo'), $('btnVa
 $('btnVariable').onclick = () => { ingresoFijo = false; toggle($('btnVariable'), $('btnFijo')); $('fijoBox').classList.add('hidden'); $('variableBox').classList.remove('hidden'); };
 $('anio').onchange = actualizarPeriodo;
 
+// Ley de Alivio Financiero (Registro Oficial 439, 30 de diciembre de 2026): los décimos pagan aporte personal al IESS
+// sobre lo devengado desde el 1 de enero de 2027. Falta que el IESS aclare los pagos que incluyen meses de 2026,
+// por eso se muestra un rango. Se usa la tasa de la empresa privada.
+const IESS_PERSONAL = 0.0945, INICIO_IESS_DECIMOS = new Date(2027, 0, 1);
+function notaIess(total, desde2027){
+  const r = n => Math.round((n + 1e-9) * 100) / 100;
+  const min = r(desde2027 * IESS_PERSONAL), max = r(total * IESS_PERSONAL);
+  if (min <= 0) return '';
+  if (min >= max) return 'De ese valor te descuentan ' + fmt(max) + ' de aporte al IESS (9,45% en la empresa privada) y recibes ' + fmt(r(total - max)) + '. ';
+  return 'De ese valor te descuentan el aporte al IESS (9,45% en la empresa privada): ' + fmt(min) + ' si se cobra solo sobre lo ganado desde enero de 2027, o ' + fmt(max) + ' si se cobra sobre todo el pago. El IESS todavía debe aclararlo. ';
+}
+
 let textoCompartir = '';
 
 function pintarFilas(filas){
@@ -399,7 +411,7 @@ function pintarFilas(filas){
 
 $('calcular').onclick = () => {
   const anio = +$('anio').value, p = periodo(anio);
-  let error = '', total = 0, mensual = 0, filas = [];
+  let error = '', total = 0, mensual = 0, parte2027 = 0, filas = [];
 
   if (ingresoFijo) {
     const sueldo = num($('sueldo').value), extras = num($('extras').value), base = sueldo + extras;
@@ -416,6 +428,9 @@ $('calcular').onclick = () => {
     const dias = error ? 0 : dias360(desde, hasta);
     total = Math.round((base / 360) * dias * 100) / 100;
     mensual = Math.round((base / 12) * 100) / 100;
+    // Parte del pago que se ganó desde que los décimos aportan al IESS.
+    const desdeIess = desde > INICIO_IESS_DECIMOS ? desde : INICIO_IESS_DECIMOS;
+    if (!error && hasta >= desdeIess) parte2027 = Math.min(total, (base / 360) * dias360(desdeIess, hasta));
     filas = [
       ['Período considerado', fechaTxt(desde) + ' – ' + fechaTxt(hasta)],
       ['Días trabajados (comerciales)', dias + ' de 360'],
@@ -430,6 +445,7 @@ $('calcular').onclick = () => {
     const conIngreso = vals.filter(v => v > 0).length;
     if (suma <= 0) error = 'Ingresa lo que ganaste en al menos un mes.';
     total = Math.round(suma / 12 * 100) / 100;
+    parte2027 = Math.min(total, vals.reduce((a, v, k) => a + (new Date(anio-1, 11 + k, 1) >= INICIO_IESS_DECIMOS ? v : 0), 0) / 12);
     mensual = conIngreso ? Math.round(suma / conIngreso / 12 * 100) / 100 : 0;
     filas = [
       ['Período', fechaTxt(p.inicio) + ' – ' + fechaTxt(p.fin)],
@@ -451,7 +467,8 @@ $('calcular').onclick = () => {
     $('rSub').textContent = error ? '' : 'Tu empleador debe pagártelo hasta el ' + fechaTxt(p.limite) + '.';
   }
   pintarFilas(filas);
-  $('rAviso').textContent = error || 'Resultado referencial. Si tus ingresos cambiaron de un mes a otro, usa la opción "No, variaron" para un cálculo más exacto.';
+  const iess = !parte2027 ? '' : esMensual ? 'Desde enero de 2027, ' + notaIess(mensual, mensual).replace('De ese valor', 'de ese valor') : notaIess(total, parte2027);
+  $('rAviso').textContent = error || iess + 'Resultado referencial. Si tus ingresos cambiaron de un mes a otro, usa la opción "No, variaron" para un cálculo más exacto.';
 
   textoCompartir = 'Me toca ' + $('rMonto').textContent + ' de décimo tercero ' + anio + '. Calcula el tuyo aquí: ' + location.href.split('#')[0];
   $('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(textoCompartir);
